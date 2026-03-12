@@ -197,9 +197,11 @@ if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:
         agent_key = sys.argv[1]
-        if agent_key in AGENTS:
+        if agent_key == "all":
+            run_all()
+        elif agent_key in AGENTS:
             run_agent(agent_key)
         else:
-            print(f"Unknown agent: {agent_key}. Options: {list(AGENTS.keys())}")
+            print(f"Unknown agent: {agent_key}. Options: {list(AGENTS.keys())} or 'all'")
     else:
         run_all()

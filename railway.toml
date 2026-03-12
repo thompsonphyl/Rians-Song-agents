@@ -1,32 +1,6 @@
 [build]
 builder = "DOCKERFILE"
 
-[[services]]
-name = "donor-research"
-[services.deploy]
-cronSchedule = "0 9 * * 1"
-startCommand = "python agents.py donor_research"
-
-[[services]]
-name = "school-outreach"
-[services.deploy]
-cronSchedule = "0 9 * * 2"
-startCommand = "python agents.py school_outreach"
-
-[[services]]
-name = "seo-blog"
-[services.deploy]
-cronSchedule = "0 9 * * 3"
-startCommand = "python agents.py seo_blog"
-
-[[services]]
-name = "event-planning"
-[services.deploy]
-cronSchedule = "0 9 * * 4"
-startCommand = "python agents.py event_planning"
-
-[[services]]
-name = "social-posts"
-[services.deploy]
-cronSchedule = "0 9 * * 5"
-startCommand = "python agents.py social_posts"
+[deploy]
+cronSchedule = "0 14 * * 1-5"
+startCommand = "python3 agents.py all"
